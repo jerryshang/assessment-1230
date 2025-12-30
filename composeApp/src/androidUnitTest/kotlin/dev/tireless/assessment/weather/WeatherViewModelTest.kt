@@ -15,6 +15,7 @@ import org.junit.After
 import org.junit.Before
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class WeatherViewModelTest {
@@ -43,13 +44,13 @@ class WeatherViewModelTest {
 
       assertEquals(ScreenState.Ready, vm.uiState.value.state, "state should be ready")
       assertEquals(weatherInfoUiModel, vm.uiState.value.data, "data should be fetched")
+      assertNull(vm.uiState.value.error, "error should be null")
     }
 
   @Test
   fun `fetch weather info with failure toggled should ok`() =
     runTest {
       val weatherInfo = WeatherInfo(temperature = 12.0f)
-      val weatherInfoUiModel = weatherInfo.asUiModel()
       val error = ApiError("Network error")
       val repo = mockk<WeatherRepository>()
 
